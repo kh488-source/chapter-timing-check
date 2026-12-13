@@ -1,0 +1,16 @@
+# Keep local notes, generated archives and package-manager state out of source.
+local/
+node_modules/
+*.tgz
+*.zip
+*.log
+*.npmrc
+.env*
+*.txt
+!examples/markers.txt
+!examples/short-tail.txt
+!examples/chapters.txt
+*.json
+!package.json
+!examples/accepted.json
+!examples/blocked.json
