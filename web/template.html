@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; script-src {{SCRIPT_HASHES}}; style-src {{STYLE_HASH}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter Timing Check · 29.97 DF</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">29.97 DROP-FRAME &nbsp; / &nbsp; LOCAL ONLY</div>
+    <h1>Chapter Timing Check</h1>
+    <p>Convert absolute edit markers into chapter text. Check the last chapter against the actual cut, even when its start rounds up.</p>
+    <noscript>This page needs JavaScript. Use the included command-line tool instead if scripts are disabled.</noscript>
+  </header>
+  <div class="workbench">
+    <section class="inputs" aria-labelledby="input-title">
+      <h2 id="input-title">1. Enter the cut</h2>
+      <div class="pair">
+        <div>
+          <label for="start">Timeline start</label>
+          <textarea id="start" rows="1" aria-describedby="timing" placeholder="01:00:40;00" autocomplete="off" spellcheck="false"></textarea>
+        </div>
+        <div>
+          <label for="end">Exclusive end</label>
+          <textarea id="end" rows="1" aria-describedby="timing" placeholder="01:01:40;02" autocomplete="off" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <p class="help" id="timing">Use the position after the last visible frame. No midnight rollover or other frame rates.</p>
+      <label for="markers">Markers</label>
+      <textarea id="markers" aria-describedby="syntax" rows="7" placeholder="01:00:40;00 First take" autocomplete="off" spellcheck="false"></textarea>
+      <p class="help" id="syntax">One HH:MM:SS;FF and title per line. At least three markers, first at the start, ten seconds per chapter. Up to 200 lines.</p>
+      <div class="actions">
+        <button class="primary" id="check" disabled>Check timing</button>
+        <button id="demo" disabled>Load example</button>
+        <button id="reset" disabled>Clear</button>
+      </div>
+      <p class="help">Clear the fields to load the example. Keep a separate copy of your original notes.</p>
+    </section>
+    <section aria-labelledby="output-title">
+      <h2 id="output-title">2. Review chapter text</h2>
+      <output id="status" aria-live="polite">Waiting for the offline tool to start.</output>
+      <ul id="errors" aria-live="polite"></ul>
+      <label for="result">Chapters</label>
+      <textarea id="result" rows="6" readonly spellcheck="false" autocomplete="off"></textarea>
+      <pre id="printable"></pre>
+      <div class="actions">
+        <button class="primary" id="select" disabled>Select for copy</button>
+        <button id="print" disabled>Print report</button>
+      </div>
+      <p class="help">After selecting, press Ctrl+C or Command+C. Check chapter positions against the final video before posting.</p>
+      <div id="evidence" hidden>
+        <h3 id="length"></h3>
+        <table aria-label="Timing proof in frames">
+          <thead><tr><th>Marker</th><th>Offset</th><th>Span</th></tr></thead>
+          <tbody id="proof"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <footer>v{{VERSION}} · Whole seconds round to nearest, ties up. No media analysis, uploads or platform guarantees.</footer>
+</main>
+<script>{{ENGINE}}</script>
+<script>{{UI}}</script>
+</body>
+</html>

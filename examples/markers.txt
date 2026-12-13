@@ -1,0 +1,3 @@
+01:00:40;00 First take
+01:01:00;02 Room tone
+01:01:20;02 Playback

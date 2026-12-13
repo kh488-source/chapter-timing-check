@@ -1,0 +1,22 @@
+{
+  "name": "chapter-timing-check",
+  "version": "1.2.0-rc.1",
+  "private": true,
+  "license": "MIT",
+  "description": "Check 29.97 drop-frame markers against the actual cut and export chapter text offline.",
+  "keywords": ["drop-frame", "timecode", "chapters", "video-editing", "offline"],
+  "type": "commonjs",
+  "main": "core.cjs",
+  "exports": "./core.cjs",
+  "bin": { "chapter-timing-check": "bin/chapter-timing-check.cjs" },
+  "engines": { "node": ">=24 <25" },
+  "files": [
+    "core.cjs", "bin", "chapter-timing-check.html", "web", "tools",
+    "examples", "test", "docs", "*.md", "NOTICE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "build": "node tools/build.cjs",
+    "check": "node tools/build.cjs --check && node --test"
+  }
+}

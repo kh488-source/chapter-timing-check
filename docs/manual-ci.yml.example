@@ -1,0 +1,29 @@
+# Documentation only. Not an active workflow.
+name: Manual offline test
+'on':
+  workflow_dispatch:
+permissions: {}
+jobs:
+  test:
+    if: github.event.repository.private == false && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out the selected public commit anonymously
+        shell: bash
+        run: |
+          set -eu
+          git init -q
+          git fetch --no-tags --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Use preinstalled Node 24 only
+        shell: bash
+        run: |
+          set -eu
+          for dir in "$RUNNER_TOOL_CACHE"/node/24.*/x64/bin; do
+            if [ -x "$dir/node" ]; then export PATH="$dir:$PATH"; break; fi
+          done
+          node -e "if (process.versions.node.split('.')[0] !== '24') process.exit(1)"
+          node tools/build.cjs --check
+          node --test
